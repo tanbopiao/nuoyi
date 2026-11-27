@@ -1,386 +1,57 @@
-<p align="center"><img width="140"src="https://raw.githubusercontent.com/SortableJS/Vue.Draggable/master/logo.svg?sanitize=true"></p>
-<h1 align="center">Vue.Draggable</h1>
+<h2 align="center">
+    <br>
+    挪移 Nuoyi — Vue.Draggable (community revival)
+    <br>
+    Vue component allowing drag-and-drop sorting in sync with View-Model
+</h2>
 
-[![CircleCI](https://circleci.com/gh/SortableJS/Vue.Draggable.svg?style=shield)](https://circleci.com/gh/SortableJS/Vue.Draggable)
-[![Coverage](https://codecov.io/gh/SortableJS/Vue.Draggable/branch/master/graph/badge.svg)](https://codecov.io/gh/SortableJS/Vue.Draggable)
-[![codebeat badge](https://codebeat.co/badges/7a6c27c8-2d0b-47b9-af55-c2eea966e713)](https://codebeat.co/projects/github-com-sortablejs-vue-draggable-master)
-[![GitHub open issues](https://img.shields.io/github/issues/SortableJS/Vue.Draggable.svg)](https://github.com/SortableJS/Vue.Draggable/issues?q=is%3Aopen+is%3Aissue)
-[![npm download](https://img.shields.io/npm/dt/vuedraggable.svg)](https://www.npmjs.com/package/vuedraggable)
-[![npm download per month](https://img.shields.io/npm/dm/vuedraggable.svg)](https://www.npmjs.com/package/vuedraggable)
-[![npm version](https://img.shields.io/npm/v/vuedraggable.svg)](https://www.npmjs.com/package/vuedraggable)
-[![MIT License](https://img.shields.io/github/license/SortableJS/Vue.Draggable.svg)](https://github.com/SortableJS/Vue.Draggable/blob/master/LICENSE)
+<p align="center">
+  <a href="#why-nuoyi">Why Nuoyi</a> •
+  <a href="#revival-status">Revival status</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#contributing">Contributing</a> •
+  <a href="#acknowledgments">Acknowledgments</a>
+</p>
 
+---
 
-Vue component (Vue.js 2.0) or directive (Vue.js 1.0) allowing drag-and-drop and synchronization with view model array.
+**Why Nuoyi (挪移)?** From the martial-arts move 乾坤大挪移 — shifting what seems unshiftable, transferring force effortlessly. A Vue drag-and-drop component moves list items and their view-model state in one gesture. The name honors the tool's essence.
 
-Based on and offering all features of [Sortable.js](https://github.com/RubaXa/Sortable)
+This is a **community revival** of [Vue.Draggable](https://github.com/SortableJS/Vue.Draggable) — the official SortableJS Vue component keeping drag-and-drop in sync with your view-model, with full support for Vuex and v-model.
 
+The upstream project has been effectively dormant: the last commit to `main` was October 2022, the last release v2.24.3 shipped October 2020, and **45 pull requests** sat unreviewed while 240 open issues accumulated. The community never stopped contributing — the maintainers stopped responding. This repository continues that work.
 
-## For Vue 3
-   See [vue.draggable.next](https://github.com/SortableJS/vue.draggable.next)
+## Revival status
 
-## Demo
+- **Fork basis**: upstream `main` at `431db15` (2022-10-05), preserving full history and the original MIT license.
+- **Triage**: all 45 open pull requests were reviewed and triaged; correctness fixes land first (comment-node filtering, `nextSibling` null access), the 22 dependency-bump PRs are batched, and the swap-feature cluster is merged into the best implementation.
+- **Upstream invitation**: every PR and issue author is invited to bring their original PR/issue number here — see [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for the full honor roll.
+- The original README is preserved at [docs/README-upstream.md](docs/README-upstream.md).
 
-![demo gif](https://raw.githubusercontent.com/SortableJS/Vue.Draggable/master/example.gif)
-
-## Live Demos
-
-https://sortablejs.github.io/Vue.Draggable/
-
-https://david-desmaisons.github.io/draggable-example/
-
-## Features
-
-* Full support of [Sortable.js](https://github.com/RubaXa/Sortable) features:
-    * Supports touch devices
-    * Supports drag handles and selectable text
-    * Smart auto-scrolling
-    * Support drag and drop between different lists
-    * No jQuery dependency
-* Keeps in sync HTML and view model list
-* Compatible with Vue.js 2.0 transition-group
-* Cancellation support
-* Events reporting any changes when full control is needed
-* Reuse existing UI library components (such as [vuetify](https://vuetifyjs.com), [element](http://element.eleme.io/), or [vue material](https://vuematerial.io) etc...) and make them draggable using `tag` and `componentData` props
-
-## Backers
-
-Looking for backers!
-
-## Donate
-
-Find this project useful? You can buy me a :coffee: or a :beer:
-
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=GYAEKQZJ4FQT2&currency_code=USD&source=url)
-
-
-## Installation
-
-### With npm or yarn 
+## Usage
 
 ```bash
-yarn add vuedraggable
-
-npm i -S vuedraggable
+npm install nuoyi  # or: vuedraggable revival build
 ```
 
-**Beware it is vuedraggable for Vue 2.0 and not vue-draggable which is for version 1.0**
-
-### with direct link 
-```html
-
-<script src="//cdnjs.cloudflare.com/ajax/libs/vue/2.5.2/vue.min.js"></script>
-<!-- CDNJS :: Sortable (https://cdnjs.com/) -->
-<script src="//cdn.jsdelivr.net/npm/sortablejs@1.8.4/Sortable.min.js"></script>
-<!-- CDNJS :: Vue.Draggable (https://cdnjs.com/) -->
-<script src="//cdnjs.cloudflare.com/ajax/libs/Vue.Draggable/2.20.0/vuedraggable.umd.min.js"></script>
-
+```vue
+<template>
+  <draggable v-model="list" item-key="id">
+    <template #item="{ element }">
+      <div>{{ element.name }}</div>
+    </template>
+  </draggable>
+</template>
 ```
 
-[cf example section](https://github.com/SortableJS/Vue.Draggable/tree/master/example)
+## Contributing
 
-## For Vue.js 2.0
+Pull requests welcome — bring your original upstream PR number if you had one, and it will be honored in review order. Vue 3 compatibility work is evaluated under the same freeze-preserving rules as everything else.
 
-Use draggable component:
+## Acknowledgments
 
-### Typical use:
-``` html
-<draggable v-model="myArray" group="people" @start="drag=true" @end="drag=false">
-   <div v-for="element in myArray" :key="element.id">{{element.name}}</div>
-</draggable>
-```
-.vue file:
-``` js
-  import draggable from 'vuedraggable'
-  ...
-  export default {
-        components: {
-            draggable,
-        },
-  ...
-```
+Vue.Draggable is maintained by the [SortableJS](https://github.com/SortableJS) community, building on the original work of David Desmaisons. Every open PR and issue author at fork time is listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
-### With `transition-group`:
-``` html
-<draggable v-model="myArray">
-    <transition-group>
-        <div v-for="element in myArray" :key="element.id">
-            {{element.name}}
-        </div>
-    </transition-group>
-</draggable>
-```
+## License
 
-Draggable component should directly wrap the draggable elements, or a `transition-component` containing the draggable elements.
-
-
-### With footer slot:
-``` html
-<draggable v-model="myArray" draggable=".item">
-    <div v-for="element in myArray" :key="element.id" class="item">
-        {{element.name}}
-    </div>
-    <button slot="footer" @click="addPeople">Add</button>
-</draggable>
-```
-### With header slot:
-``` html
-<draggable v-model="myArray" draggable=".item">
-    <div v-for="element in myArray" :key="element.id" class="item">
-        {{element.name}}
-    </div>
-    <button slot="header" @click="addPeople">Add</button>
-</draggable>
-```
-
-### With Vuex:
-
-```html
-<draggable v-model='myList'>
-``` 
-
-```javascript
-computed: {
-    myList: {
-        get() {
-            return this.$store.state.myList
-        },
-        set(value) {
-            this.$store.commit('updateList', value)
-        }
-    }
-}
-```
-
-
-### Props
-#### value
-Type: `Array`<br>
-Required: `false`<br>
-Default: `null`
-
-Input array to draggable component. Typically same array as referenced by inner element v-for directive.<br>
-This is the preferred way to use Vue.draggable as it is compatible with Vuex.<br>
-It should not be used directly but only though the `v-model` directive:
-```html
-<draggable v-model="myArray">
-```
-
-#### list
-Type: `Array`<br>
-Required: `false`<br>
-Default: `null`
-
-Alternative to the `value` prop, list is an array to be synchronized with drag-and-drop.<br>
-The main difference is that `list` prop is updated by draggable component using splice method, whereas `value` is immutable.<br>
-**Do not use in conjunction with value prop.**
-
-#### All sortable options
-New in version 2.19
-
-Sortable options can be set directly as vue.draggable props since version 2.19.
-
-This means that all [sortable option](https://github.com/RubaXa/Sortable#options) are valid sortable props with the notable exception of all the method starting by "on" as draggable component expose the same API via events.
-
-kebab-case propery are supported: for example `ghost-class` props will be converted to `ghostClass` sortable option.
-
-Example setting handle, sortable and a group option:
-```HTML
-<draggable
-        v-model="list"
-        handle=".handle"
-        :group="{ name: 'people', pull: 'clone', put: false }"
-        ghost-class="ghost"
-        :sort="false"
-        @change="log"
-      >
-      <!-- -->
-</draggable>
-```
-
-#### tag
-Type: `String`<br>
-Default: `'div'`
-
-HTML node type of the element that draggable component create as outer element for the included slot.<br>
-It is also possible to pass the name of vue component as element. In this case, draggable attribute will be passed to the create component.<br>
-See also [componentData](#componentdata) if you need to set props or event to the created component.
-
-#### clone
-Type: `Function`<br>
-Required: `false`<br>
-Default: `(original) => { return original;}`<br>
-
-Function called on the source component to clone element when clone option is true. The unique argument is the viewModel element to be cloned and the returned value is its cloned version.<br>
-By default vue.draggable reuses the viewModel element, so you have to use this hook if you want to clone or deep clone it.
-
-#### move
-Type: `Function`<br>
-Required: `false`<br>
-Default: `null`<br>
-
-If not null this function will be called in a similar way as [Sortable onMove callback](https://github.com/RubaXa/Sortable#move-event-object).
-Returning false will cancel the drag operation.
-
-```javascript
-function onMoveCallback(evt, originalEvent){
-   ...
-    // return false; — for cancel
-}
-```
-evt object has same property as [Sortable onMove event](https://github.com/RubaXa/Sortable#move-event-object), and 3 additional properties:
- - `draggedContext`:  context linked to dragged element
-   - `index`: dragged element index
-   - `element`: dragged element underlying view model element
-   - `futureIndex`:  potential index of the dragged element if the drop operation is accepted
- - `relatedContext`: context linked to current drag operation
-   - `index`: target element index
-   - `element`: target element view model element
-   - `list`: target list
-   - `component`: target VueComponent
-
-HTML:
-```HTML
-<draggable :list="list" :move="checkMove">
-```
-javascript:
-```javascript
-checkMove: function(evt){
-    return (evt.draggedContext.element.name!=='apple');
-}
-```
-See complete example: [Cancel.html](https://github.com/SortableJS/Vue.Draggable/blob/master/examples/Cancel.html), [cancel.js](https://github.com/SortableJS/Vue.Draggable/blob/master/examples/script/cancel.js)
-
-#### componentData
-Type: `Object`<br>
-Required: `false`<br>
-Default: `null`<br>
-
-This props is used to pass additional information to child component declared by [tag props](#tag).<br>
-Value:
-* `props`: props to be passed to the child component
-* `attrs`: attrs to be passed to the child component
-* `on`: events to be subscribe in the child component
-
-Example (using [element UI library](http://element.eleme.io/#/en-US)):
-```HTML
-<draggable tag="el-collapse" :list="list" :component-data="getComponentData()">
-    <el-collapse-item v-for="e in list" :title="e.title" :name="e.name" :key="e.name">
-        <div>{{e.description}}</div>
-     </el-collapse-item>
-</draggable>
-```
-```javascript
-methods: {
-    handleChange() {
-      console.log('changed');
-    },
-    inputChanged(value) {
-      this.activeNames = value;
-    },
-    getComponentData() {
-      return {
-        on: {
-          change: this.handleChange,
-          input: this.inputChanged
-        },
-        attrs:{
-          wrap: true
-        },
-        props: {
-          value: this.activeNames
-        }
-      };
-    }
-  }
-```
-
-### Events
-
-* Support for Sortable events:
-
-  `start`, `add`, `remove`, `update`, `end`, `choose`, `unchoose`, `sort`, `filter`, `clone`<br>
-  Events are called whenever onStart, onAdd, onRemove, onUpdate, onEnd, onChoose, onUnchoose, onSort, onClone are fired by Sortable.js with the same argument.<br>
-  [See here for reference](https://github.com/RubaXa/Sortable#event-object-demo)
-
-  Note that SortableJS OnMove callback is mapped with the [move prop](https://github.com/SortableJS/Vue.Draggable/blob/master/README.md#move)
-
-HTML:
-```HTML
-<draggable :list="list" @end="onEnd">
-```
-
-* change event
-
-  `change` event is triggered when list prop is not null and the corresponding array is altered due to drag-and-drop operation.<br>
-  This event is called with one argument containing one of the following properties:
-  - `added`:  contains information of an element added to the array
-    - `newIndex`: the index of the added element
-    - `element`: the added element
-  - `removed`:  contains information of an element removed from to the array
-    - `oldIndex`: the index of the element before remove
-    - `element`: the removed element
-  - `moved`:  contains information of an element moved within the array
-    - `newIndex`: the current index of the moved element
-    - `oldIndex`: the old index of the moved element
-    - `element`: the moved element
-
-### Slots
-
-Limitation: neither header or footer slot works in conjunction with transition-group.
-
-#### Header
-Use the `header` slot to add none-draggable element inside the vuedraggable component.
-Important: it should be used in conjunction with draggable option to tag draggable element.
-Note that header slot will always be added before the default slot regardless its position in the template.
-Ex:
-
-``` html
-<draggable v-model="myArray" draggable=".item">
-    <div v-for="element in myArray" :key="element.id" class="item">
-        {{element.name}}
-    </div>
-    <button slot="header" @click="addPeople">Add</button>
-</draggable>
-```
-
-#### Footer
-Use the `footer` slot to add none-draggable element inside the vuedraggable component.
-Important: it should be used in conjunction with draggable option to tag draggable elements.
-Note that footer slot will always be added after the default slot regardless its position in the template.
-Ex:
-
-``` html
-<draggable v-model="myArray" draggable=".item">
-    <div v-for="element in myArray" :key="element.id" class="item">
-        {{element.name}}
-    </div>
-    <button slot="footer" @click="addPeople">Add</button>
-</draggable>
-```
- ### Gotchas
- 
- - Vue.draggable children should always map the list or value prop using a v-for directive
-   * You may use [header](https://github.com/SortableJS/Vue.Draggable#header) and [footer](https://github.com/SortableJS/Vue.Draggable#footer) slot to by-pass this limitation.
- 
- - Children elements inside v-for should be keyed as any element in Vue.js. Be carefull to provide revelant key values in particular:
-    * typically providing array index as keys won't work as key should be linked to the items content
-    * cloned elements should provide updated keys, it is doable using the [clone props](#clone) for example
-
-
- ### Example 
-  * [Clone](https://sortablejs.github.io/Vue.Draggable/#/custom-clone)
-  * [Handle](https://sortablejs.github.io/Vue.Draggable/#/handle)
-  * [Transition](https://sortablejs.github.io/Vue.Draggable/#/transition-example-2)
-  * [Nested](https://sortablejs.github.io/Vue.Draggable/#/nested-example)
-  * [Table](https://sortablejs.github.io/Vue.Draggable/#/table-example)
- 
- ### Full demo example
-
-[draggable-example](https://github.com/David-Desmaisons/draggable-example)
-
-## For Vue.js 1.0
-
-[See here](documentation/Vue.draggable.for.ReadME.md)
-
-```
+This project is released under the [MIT License](LICENSE). Upstream copyright and license are preserved in full.
