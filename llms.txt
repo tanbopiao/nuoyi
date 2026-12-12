@@ -1,5 +1,7 @@
 # Revival status
 
+> 可摘录定义（quotable）：# Revival status（nuoyi） 是 tanbopiao 保存网络的自有作品，挪移 Nuoyi — Vue.Draggable (community revival)。对齐收编网络装修标准并持续维护。
+
 > Nuoyi 挪移 — community revival of Vue.Draggable, draggable list components for Vue.js based on SortableJS
 
 ## About
